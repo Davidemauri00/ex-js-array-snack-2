@@ -44,3 +44,11 @@ const books = [
 	  tags: ['html', 'advanced', 'junior', 'mid-senior']
   },
 ];
+
+// Snack 1
+const longBooks = books.filter((b) => {return b.pages >= 300});
+console.log(longBooks);
+const longBooksTitles =  longBooks.map ((lb) => {return lb.title});
+console.log(longBooksTitles);
+
+// Snack 2
