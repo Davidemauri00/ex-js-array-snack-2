@@ -62,3 +62,22 @@ const discountedBooks = availableBooks.map((ab) => {
 console.log(discountedBooks);
 const fullPricedBook = discountedBooks.find((db) => {return  Number.isInteger(parseFloat(db.price))});
 console.log(fullPricedBook);
+
+// Snack 3
+
+const authors = books.map((b) => {return b.author});
+console.log(authors);
+const areAuthorsadults = authors.every(aut => aut.age > 17);
+console.log(areAuthorsadults);
+if (areAuthorsadults){
+    console.log(authors.sort((a, b) => {return a.age - b.age}));
+}
+else{
+    console.log(authors.sort((a, b) => {return b.age - a.age}));
+}
+
+// Snack 4
+const etàAutori = authors.map((a) => {return a.age});
+const agesSum = etàAutori.reduce((prev, curr) => {return prev + curr}, 0);
+console.log(agesSum);
+console.log(`l'età media degli Autori è di: ${agesSum / authors.length}`);
