@@ -52,3 +52,13 @@ const longBooksTitles =  longBooks.map ((lb) => {return lb.title});
 console.log(longBooksTitles);
 
 // Snack 2
+
+const availableBooks = books.filter((b) => {return b.available === true});
+console.log(availableBooks);
+const discountedBooks = availableBooks.map((ab) => {
+    const discPrice = parseInt(ab.price) - (parseInt(ab.price) * 20 / 100);
+    ab.price = `${discPrice} €`;
+    return ab});
+console.log(discountedBooks);
+const fullPricedBook = discountedBooks.find((db) => {return  Number.isInteger(parseFloat(db.price))});
+console.log(fullPricedBook);
